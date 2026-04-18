@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Halooo Gilsya! 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --pink: #e8637a;
+    --pink-light: #f7c5ce;
+    --pink-pale: #fff0f2;
+    --pink-dark: #c04560;
+    --cream: #fffbf7;
+    --warm: #fdf3ec;
+    --text: #2d1f22;
+    --text-mid: #7a5560;
+    --text-soft: #b08a92;
+    --radius: 20px;
+    --shadow: 0 8px 40px rgba(200,80,100,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    overflow-x: hidden;
+  }
+
+  /* floating blobs */
+  body::before, body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  body::before {
+    width: 420px; height: 420px;
+    background: radial-gradient(circle, #ffd6dc55, transparent 70%);
+    top: -100px; right: -100px;
+    animation: blob1 8s ease-in-out infinite alternate;
+  }
+  body::after {
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, #ffe5b455, transparent 70%);
+    bottom: -80px; left: -80px;
+    animation: blob2 10s ease-in-out infinite alternate;
+  }
+  @keyframes blob1 { to { transform: translate(-30px, 30px) scale(1.1); } }
+  @keyframes blob2 { to { transform: translate(30px, -20px) scale(0.95); } }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 28px;
+    padding: 2.2rem 2rem;
+    box-shadow: var(--shadow), 0 2px 0 var(--pink-light);
+    border: 1.5px solid #fae0e4;
+    animation: cardIn 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* SCREEN: INTRO */
+  #s-intro { animation: fadeUp 0.5s ease both; }
+
+  .moon-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+  }
+  .moon-svg {
+    animation: moonFloat 3s ease-in-out infinite;
+    filter: drop-shadow(0 4px 16px rgba(232,99,122,0.18));
+  }
+  @keyframes moonFloat {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50% { transform: translateY(-10px) rotate(4deg); }
+  }
+  .moon-star {
+    animation: twinkle 1.8s ease-in-out infinite alternate;
+  }
+  .moon-star:nth-child(2) { animation-delay: 0.4s; }
+  .moon-star:nth-child(3) { animation-delay: 0.9s; }
+  @keyframes twinkle {
+    from { opacity: 0.3; transform: scale(0.7); }
+    to   { opacity: 1;   transform: scale(1.2); }
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--pink-pale);
+    color: var(--pink-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.35;
+    margin-bottom: 0.75rem;
+  }
+
+  .intro-text {
+    font-size: 14.5px;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 1.8rem;
+  }
+
+  .btn-main {
+    display: block;
+    width: 100%;
+    background: var(--pink);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 1rem;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 18px rgba(232,99,122,0.3);
+    letter-spacing: 0.01em;
+  }
+  .btn-main:hover { background: var(--pink-dark); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(232,99,122,0.38); }
+  .btn-main:active { transform: scale(0.98); }
+
+  /* SCREEN: SLIDES */
+  #s-slides { display: none; animation: fadeUp 0.4s ease both; }
+
+  .prog-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .prog-num { font-size: 12px; color: var(--text-soft); font-weight: 600; }
+  .prog-cat { font-size: 12px; color: var(--pink); font-weight: 700; }
+  .prog-bg {
+    height: 5px;
+    background: #fae0e4;
+    border-radius: 999px;
+    margin-bottom: 1.6rem;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 5px;
+    background: linear-gradient(90deg, var(--pink-light), var(--pink));
+    border-radius: 999px;
+    transition: width 0.5s cubic-bezier(0.34,1.3,0.64,1);
+  }
+
+  .slide-content { animation: fadeUp 0.35s ease both; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .fact-tag {
+    display: inline-block;
+    background: var(--pink-pale);
+    color: var(--pink-dark);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+  }
+
+  .slide-emoji {
+    font-size: 42px;
+    display: block;
+    margin-bottom: 0.8rem;
+  }
+
+  .slide-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.65rem;
+    line-height: 1.4;
+  }
+
+  .slide-body {
+    font-size: 13.5px;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 1.1rem;
+  }
+
+  .pesan-box {
+    background: var(--pink-pale);
+    border-radius: 14px;
+    padding: 1rem 1.1rem;
+    margin-bottom: 1.6rem;
+    border-left: 3px solid var(--pink);
+  }
+  .pesan-label {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--pink);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .pesan-text {
+    font-size: 13.5px;
+    color: var(--pink-dark);
+    line-height: 1.75;
+  }
+
+  .nav {
+    display: flex;
+    gap: 10px;
+  }
+  .btn-back {
+    flex: 0 0 auto;
+    background: white;
+    border: 1.5px solid #fae0e4;
+    border-radius: 12px;
+    padding: 0.7rem 1.1rem;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    color: var(--text-soft);
+    transition: background 0.15s, color 0.15s;
+  }
+  .btn-back:hover { background: var(--pink-pale); color: var(--pink-dark); }
+  .btn-back:disabled { opacity: 0.3; cursor: default; }
+  .btn-next {
+    flex: 1;
+    background: var(--pink);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 0.7rem 1rem;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.12s, box-shadow 0.15s;
+    box-shadow: 0 4px 14px rgba(232,99,122,0.25);
+  }
+  .btn-next:hover { background: var(--pink-dark); transform: translateY(-1px); }
+  .btn-next:active { transform: scale(0.98); }
+
+  /* SCREEN: FINAL */
+  #s-final { display: none; animation: fadeUp 0.5s ease both; text-align: center; }
+
+  .final-moon {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+  .final-moon-svg {
+    animation: moonFloat 3s ease-in-out infinite, pop 0.5s cubic-bezier(0.34,1.56,0.64,1) both 0.1s;
+    filter: drop-shadow(0 4px 18px rgba(232,99,122,0.2));
+  }
+  @keyframes pop {
+    from { transform: scale(0.4); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  .final-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .final-sub {
+    font-size: 13.5px;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    text-align: left;
+  }
+
+  .msg-box {
+    background: var(--warm);
+    border-radius: 16px;
+    padding: 1.2rem 1.3rem;
+    text-align: left;
+    margin-bottom: 1.3rem;
+    border: 1.5px solid #fae0e4;
+    position: relative;
+  }
+  .msg-box::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    color: var(--pink-light);
+    position: absolute;
+    top: -4px;
+    left: 10px;
+    line-height: 1;
+  }
+  .msg-from {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--pink);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    padding-left: 28px;
+  }
+  .msg-text {
+    font-size: 13.5px;
+    color: var(--text-mid);
+    line-height: 1.8;
+    padding-left: 28px;
+  }
+
+  .btn-restart {
+    width: 100%;
+    background: white;
+    border: 1.5px solid #fae0e4;
+    border-radius: 12px;
+    padding: 0.75rem;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    color: var(--text-soft);
+    transition: background 0.15s, color 0.15s;
+  }
+  .btn-restart:hover { background: var(--pink-pale); color: var(--pink-dark); }
+
+  /* dots decoration */
+  .dots {
+    text-align: center;
+    margin-bottom: 1.2rem;
+    letter-spacing: 6px;
+    font-size: 10px;
+    color: var(--pink-light);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+
+    <!-- INTRO -->
+    <div id="s-intro">
+      <div class="moon-wrap">
+        <svg class="moon-svg" width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="45" cy="45" r="28" fill="#ffd6dc"/>
+          <circle cx="58" cy="33" r="20" fill="#fffbf7"/>
+          <circle class="moon-star" cx="22" cy="20" r="3" fill="#e8637a"/>
+          <circle class="moon-star" cx="72" cy="18" r="2" fill="#f7c5ce"/>
+          <circle class="moon-star" cx="68" cy="68" r="2.5" fill="#e8637a"/>
+        </svg>
+      </div>
+      <div style="text-align:center; margin-bottom:1.2rem;">
+        <span class="tag">khusus buat kamu</span>
+      </div>
+      <h1 style="text-align:center;">Halooo Gilsya!</h1>
+      <p class="intro-text" style="text-align:center;">
+        Lagi sibuk banget ya? Pasti cape bangettt 😮‍💨<br><br>
+        ini aku ada sesuatu buat kamuu, semoga bisa bikin kamu senyumm walaupun dikittt hehe 💛<br><br>
+        Luangin 2 menit aja pls!
+      </p>
+      <button class="btn-main" onclick="goSlides()">Oke deh, liat ah! →</button>
+    </div>
+
+    <!-- SLIDES -->
+    <div id="s-slides">
+      <div class="prog-row">
+        <span class="prog-num" id="prog-num">1 dari 4</span>
+        <span class="prog-cat" id="prog-cat"></span>
+      </div>
+      <div class="prog-bg"><div class="prog-fill" id="prog-fill"></div></div>
+      <div id="slide-content" class="slide-content"></div>
+      <div class="nav">
+        <button class="btn-back" id="btn-back" onclick="prev()" disabled>←</button>
+        <button class="btn-next" id="btn-next" onclick="next()">Lanjut →</button>
+      </div>
+    </div>
+
+    <!-- FINAL -->
+    <div id="s-final">
+      <div class="final-moon">
+        <svg class="final-moon-svg" width="80" height="80" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="45" cy="45" r="28" fill="#ffd6dc"/>
+          <circle cx="58" cy="33" r="20" fill="#fffbf7"/>
+          <circle class="moon-star" cx="22" cy="20" r="3" fill="#e8637a"/>
+          <circle class="moon-star" cx="72" cy="18" r="2" fill="#f7c5ce"/>
+          <circle class="moon-star" cx="68" cy="68" r="2.5" fill="#e8637a"/>
+        </svg>
+      </div>
+      <div class="final-title">di ingettt yaa jangan lupaa!! 😤</div>
+      <p class="final-sub">
+        Nggak ada yang minta kamu sempurna kok. Nggak ada yang minta kamu kuat terus. Yang penting kamu oke, karena orang orang di sekitar kamu butuh kamu yang sehat dan bahagia, bukan kamu yang kelelahan sendirian.
+      </p>
+      <div class="msg-box">
+        <div class="msg-from">pesan dari seseorang yang peduli 💌</div>
+        <div class="msg-text">
+          Gilsya, kamu udah kerja keras banget dan itu kelihatan banget. Tapi jangan lupa ya kamu bukan mesin. Makan yang bener, tidur yang cukup, dan sesekali boleh bilang "nggak dulu ah" ke hal hal yang terlalu banyak. Kamu berhak istirahat tanpa rasa bersalah. Beneran. 🌸
+        </div>
+      </div>
+      <button class="btn-restart" onclick="restart()">Ulangi dari awal 🔁</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const slides = [
+  {
+    cat: "soal tidur 😴",
+    emoji: "🧠",
+    title: "Kurang tidur itu efeknya kayak mabuk, serius",
+    body: "Penelitian nunjukin kalau tidur kurang dari 6 jam selama beberapa hari efeknya ke otak setara sama begadang 24 jam penuh. Kamu ngerasa masih oke, tapi sebenernya kemampuan fokus dan pengambilan keputusan kamu udah turun drastis tanpa kamu sadari.",
+    pesan: "Jadi kalau besok kamu ngerasa 'kok aku lemot banget ya' mungkin bukan kamu yang bermasalah, kamu cuma butuh tidur lebih. Istirahat itu bukan males, itu beneran investasi buat otak kamu. 🌙"
+  },
+  {
+    cat: "soal makan 🍱",
+    emoji: "⚡",
+    title: "Skip makan itu bukan hemat waktu, tapi rugi energi",
+    body: "Otak kamu itu bahan bakarnya glukosa, yang dateng dari makanan. Kalau kamu skip makan, otak kamu literally kekurangan bensin. Produktivitas turun, mood berantakan, susah fokus. Dan ironisnya, kerjaan yang harusnya 1 jam bisa jadi 3 jam.",
+    pesan: "Makanya makan itu bukan gangguin kerjaan, makan itu bagian dari kerjaan. Minimal makan yang bener sekali sehari ya. Nggak harus mewah, yang penting cukup. 🍜"
+  },
+  {
+    cat: "soal istirahat 🛋️",
+    emoji: "🔋",
+    title: "Berhenti sebentar itu bukan tanda kamu lemah",
+    body: "Ada yang namanya ultradian rhythm. Otak manusia itu punya siklus fokus maksimal sekitar 90 menit, habis itu butuh jeda. Kalau dipaksa terus tanpa jeda, produktivitas turun tapi kamu nggak sadar karena udah kebiasaan cape.",
+    pesan: "Jadi kalau kamu ngerasa stuck atau nggak produktif, coba berhenti sebentar. Itu bukan tanda kamu lemah, itu tanda kamu pinter jaga diri. Stretch, minum air, tatap langit langit. Itu cukup kok. ☁️"
+  },
+  {
+    cat: "soal kamu 🌸",
+    emoji: "💛",
+    title: "Kamu nggak harus selalu kuat",
+    body: "Sibuk itu bukan prestasi yang harus dipertahankan terus. Kadang orang paling produktif itu bukan yang paling banyak kerja, tapi yang paling tahu kapan harus berhenti dan recharge. Self care bukan egois. Itu skill yang beneran susah dikuasai.",
+    pesan: "Dan kamu udah cukup. Nggak perlu buktiin ke siapa siapa bahwa kamu bisa handle segalanya. Yang penting kamu baik baik aja, itu lebih dari cukup. 🫶"
+  }
+];
+
+let cur = 0;
+
+function goSlides() {
+  document.getElementById('s-intro').style.display = 'none';
+  const ss = document.getElementById('s-slides');
+  ss.style.display = 'block';
+  cur = 0;
+  render();
+}
+
+function render() {
+  const s = slides[cur];
+  document.getElementById('prog-num').textContent = `${cur+1} dari ${slides.length}`;
+  document.getElementById('prog-cat').textContent = s.cat;
+  document.getElementById('prog-fill').style.width = `${((cur+1)/slides.length)*100}%`;
+  document.getElementById('btn-back').disabled = cur === 0;
+  document.getElementById('btn-next').textContent = cur === slides.length-1 ? 'Lihat pesan terakhir 💌' : 'Lanjut →';
+
+  const el = document.getElementById('slide-content');
+  el.style.animation = 'none';
+  el.offsetHeight;
+  el.style.animation = 'fadeUp 0.35s ease both';
+
+  el.innerHTML = `
+    <div class="fact-tag">funfact ${cur+1}</div>
+    <span class="slide-emoji">${s.emoji}</span>
+    <div class="slide-title">${s.title}</div>
+    <div class="slide-body">${s.body}</div>
+    <div class="pesan-box">
+      <div class="pesan-label">pesan kecil buat kamu 💬</div>
+      <div class="pesan-text">${s.pesan}</div>
+    </div>
+  `;
+}
+
+function next() {
+  if (cur < slides.length-1) { cur++; render(); }
+  else {
+    document.getElementById('s-slides').style.display = 'none';
+    const sf = document.getElementById('s-final');
+    sf.style.display = 'block';
+    sf.style.animation = 'none';
+    sf.offsetHeight;
+    sf.style.animation = 'fadeUp 0.5s ease both';
+  }
+}
+
+function prev() { if (cur > 0) { cur--; render(); } }
+
+function restart() {
+  document.getElementById('s-final').style.display = 'none';
+  document.getElementById('s-intro').style.display = 'block';
+}
+</script>
+</body>
+</html>
